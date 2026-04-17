@@ -34,11 +34,14 @@ def trace_plot(X, iter=2000, chain=4, lw=1.5, seed=123):
         data={"N": len(X), "X": X.tolist()},
         chains=chain,
         iter_sampling=iter,
+        iter_warmup=1000,
+        save_warmup=True,
         seed=seed,
-        show_progress=True,
     )
+
+    # warmup込みのdrawsを取得
+    draws = fit.draws(inc_warmup=True)  # shape: (warmup+iter, chains, params)
     # draws() の shape: (iter, chain, param)
-    draws = fit.draws()  # shape: (iter_sampling, chains, total_params)
     theta_idx = list(fit.column_names).index("theta")
 
     plt.figure(figsize=(10, 3))
