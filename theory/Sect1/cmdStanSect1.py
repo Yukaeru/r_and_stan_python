@@ -30,13 +30,16 @@ X = np.array([2.4, 3.2, 2.2, 4.6, 3.3])
 
 # trace_plot（CmdStanPy版）
 def trace_plot(X, iter=2000, chain=4, lw=1.5, seed=123):
+    # 収束しないケースの再現
     fit = model.sample(
         data={"N": len(X), "X": X.tolist()},
-        chains=chain,
-        iter_sampling=iter,
-        iter_warmup=1000,
+        chains=4,
+        iter_sampling=2000,
+        iter_warmup=0,        # ウォームアップなし
         save_warmup=True,
-        seed=seed,
+        adapt_engaged=False,  # 自動調整をOFF ← ここがポイント
+        step_size=0.00001,     # sigma2=0.0001相当の極小ステップサイズ
+        seed=1,
     )
 
     # warmup込みのdrawsを取得
