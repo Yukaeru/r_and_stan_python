@@ -33,13 +33,11 @@ def trace_plot(X, iter=2000, chain=4, lw=1.5, seed=123):
     # 収束しないケースの再現
     fit = model.sample(
         data={"N": len(X), "X": X.tolist()},
-        chains=4,
-        iter_sampling=2000,
-        iter_warmup=0,        # ウォームアップなし
+        chains=chain,
+        iter_sampling=iter,
+        iter_warmup=1000,
         save_warmup=True,
-        adapt_engaged=False,  # 自動調整をOFF ← ここがポイント
-        step_size=0.00001,     # sigma2=0.0001相当の極小ステップサイズ
-        seed=1,
+        seed=seed,
     )
 
     # warmup込みのdrawsを取得
